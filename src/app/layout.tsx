@@ -17,9 +17,30 @@ const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 const description =
   "Five fragrances, each one a memory rebuilt note by note: Bonfire Coast, Summer Storm, Old Cinema, Paper Letters and Midnight Pool.";
 
+/**
+ * The site's public address, used for share previews. In order of preference:
+ * NEXT_PUBLIC_SITE_URL (a custom domain), Vercel's production URL, then localhost.
+ * A malformed value never breaks the build; it just falls through.
+ */
+function siteUrl(): URL {
+  const candidates = [
+    process.env.NEXT_PUBLIC_SITE_URL,
+    process.env.VERCEL_PROJECT_PRODUCTION_URL && `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`,
+  ];
+  for (const raw of candidates) {
+    const clean = raw?.replace(/^﻿/, "").trim();
+    if (!clean) continue;
+    try {
+      return new URL(clean);
+    } catch {
+      /* try the next one */
+    }
+  }
+  return new URL("http://localhost:3000");
+}
+
 export const metadata: Metadata = {
-  // Set NEXT_PUBLIC_SITE_URL to the real domain when the site goes live
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  metadataBase: siteUrl(),
   title: "REMNANT · Wear what you remember",
   description,
   openGraph: {
