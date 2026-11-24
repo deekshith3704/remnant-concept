@@ -1,26 +1,102 @@
 @import "tailwindcss";
 
+/* ── REMNANT brand tokens ───────────────────────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ink: #0b0907;        /* night black, warm */
+  --ink-2: #15110d;
+  --paper: #ede6da;      /* the bottle label */
+  --paper-dim: #b9b0a3;
+  --ember: #e8622c;      /* No.01 stripe */
+  --ember-soft: #f39a5f;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-paper: var(--paper);
+  --color-paper-dim: var(--paper-dim);
+  --color-ember: var(--ember);
+  --color-ember-soft: var(--ember-soft);
+  --font-display: var(--font-anton);
+  --font-serif: var(--font-instrument);
+  --font-mono: var(--font-courier);
+  --font-sans: var(--font-inter);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--ink);
+  color-scheme: dark;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Keyboard focus: a clear ember ring on everything you can tab to */
+:focus-visible {
+  outline: 2px solid var(--ember);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--ember);
+  color: var(--ink);
+}
+
+/* ── Film grain: an SVG noise tile that jitters ─────── */
+.grain {
+  pointer-events: none;
+  position: fixed;
+  inset: -8%; /* just enough to cover the jitter; keeps the layer small */
+  z-index: 60;
+  will-change: transform;
+  contain: strict;
+  opacity: 0.09;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 0.9s steps(6) infinite;
+}
+
+@keyframes grain {
+  0%   { transform: translate(0, 0); }
+  20%  { transform: translate(-4%, 3%); }
+  40%  { transform: translate(3%, -5%); }
+  60%  { transform: translate(-6%, -2%); }
+  80%  { transform: translate(5%, 4%); }
+  100% { transform: translate(-2%, 6%); }
+}
+
+/* Blinking typewriter caret */
+.caret {
+  display: inline-block;
+  width: 0.55ch;
+  height: 1.05em;
+  margin-left: 0.15ch;
+  vertical-align: -0.15em;
+  background: var(--ember);
+  animation: caret 1s steps(1) infinite;
+}
+
+@keyframes caret {
+  50% { opacity: 0; }
+}
+
+/* Fallback: the opening curtain always clears, even without JS */
+@keyframes curtain-out {
+  to { opacity: 0; visibility: hidden; }
+}
+
+/* Scroll cue line */
+@keyframes cue {
+  0%   { transform: scaleY(0); transform-origin: top; }
+  45%  { transform: scaleY(1); transform-origin: top; }
+  55%  { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+.cue-line { animation: cue 2.4s cubic-bezier(.7,0,.3,1) infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .grain, .caret, .cue-line { animation: none; }
 }
