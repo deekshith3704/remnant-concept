@@ -13,7 +13,7 @@ export default function PageIntro({
   cue?: string;
 }) {
   return (
-    <section className="relative flex min-h-[78svh] flex-col justify-end bg-ink px-5 pb-14 pt-32 md:px-10 md:pb-20 lg:px-16">
+    <section className="relative flex min-h-[78svh] flex-col justify-end overflow-hidden bg-ink px-5 pb-14 pt-32 md:px-10 md:pb-20 lg:px-16">
       <div className="pointer-events-none absolute right-[-10%] top-[-10%] h-[80vmin] w-[80vmin] rounded-full bg-[radial-gradient(circle,rgba(232,98,44,0.12),transparent_65%)]" />
       <p className="relative flex items-center gap-3 font-mono text-[0.72rem] uppercase tracking-[0.28em] text-paper/70">
         <span className="h-px w-10 bg-ember" />

@@ -26,6 +26,17 @@
 html {
   background: var(--ink);
   color-scheme: dark;
+  /* phones feel native: no grey tap flash, no font inflation on rotate */
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Safety net: decorative glows may bleed off-canvas, but the page never scrolls sideways.
+   (clip, unlike hidden, keeps position: sticky working) */
+html,
+body {
+  overflow-x: clip;
 }
 
 body {
@@ -99,4 +110,9 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .grain, .caret, .cue-line { animation: none; }
+}
+
+/* Touch screens: keep the grain as a still texture (a full-screen animation costs battery and frames) */
+@media (hover: none) and (pointer: coarse) {
+  .grain { animation: none; inset: 0; }
 }

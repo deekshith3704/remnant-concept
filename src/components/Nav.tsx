@@ -51,7 +51,7 @@ export default function Nav() {
     >
       <nav className="flex items-center justify-between font-mono text-[0.78rem] uppercase tracking-[0.22em]">
         {/* Wordmark styled like the bottle label */}
-        <Link href="/" className="group flex items-center gap-3" aria-label="REMNANT home">
+        <Link href="/" className="group flex min-h-11 items-center gap-3" aria-label="REMNANT home">
           <span className="h-5 w-[3px] bg-ember transition-all duration-300 group-hover:h-7" />
           <span className="text-[0.95rem] font-bold tracking-[0.34em] text-paper">REMNANT</span>
         </Link>
@@ -75,7 +75,7 @@ export default function Nav() {
             type="button"
             onClick={openBag}
             aria-label={`Open bag, ${count} ${count === 1 ? "item" : "items"}`}
-            className="flex h-11 cursor-pointer items-center gap-2 uppercase tracking-[0.22em] text-paper/75 transition-colors hover:text-paper"
+            className="flex h-11 min-w-11 cursor-pointer items-center justify-center gap-2 uppercase tracking-[0.22em] text-paper/75 transition-colors hover:text-paper"
           >
             <span className="hidden md:inline">Bag</span>
             <span

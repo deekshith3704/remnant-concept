@@ -58,7 +58,7 @@ function Scene({ s, i }: { s: Scent; i: number }) {
           </div>
 
           {/* cheap stand-ins for the old video filters: a warm wash that "develops" away, and a dim for when it sinks back */}
-          <div data-dev={i} className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_55%_45%,#fff6e6,#e9d3ad)] opacity-0" />
+          <div data-dev={i} className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_55%_45%,rgba(255,236,205,0.85),rgba(214,170,110,0.35)_55%,transparent_85%)] opacity-0" />
           <div data-dim={i} className="pointer-events-none absolute inset-0 bg-black opacity-0" />
         </div>
       </div>
@@ -173,7 +173,7 @@ export default function Memories() {
                 scrollTrigger: { trigger: root.current, start: "top 85%", end: "top top", scrub: 0.6 },
               })
               .fromTo(one("data-scene", 0), { scale: 1.12 }, { scale: 1 }, 0)
-              .fromTo(one("data-dev", 0), { opacity: 0.9 }, { opacity: 0 }, 0)
+              .fromTo(one("data-dev", 0), { opacity: 0.6 }, { opacity: 0 }, 0)
               .fromTo(one("data-bottle", 0), { yPercent: -16, opacity: 0 }, { yPercent: 0, opacity: 1, ease: "power2.out" }, 0.35)
               .fromTo(q('[data-words="0"] [data-reveal]'), { y: 40, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.06, ease: "power2.out" }, 0.4);
 
@@ -204,7 +204,7 @@ export default function Memories() {
             tl.fromTo(one("data-layer", i), { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.9, ease: "power2.inOut" }, at + 0.1);
             if (motion) {
               tl.fromTo(one("data-scene", i), { scale: 1.12 }, { scale: 1, duration: 1 }, at + 0.1)
-                .fromTo(one("data-dev", i), { opacity: 0.9 }, { opacity: 0, duration: 0.9, ease: "power2.in" }, at + 0.15)
+                .fromTo(one("data-dev", i), { opacity: 0.6 }, { opacity: 0, duration: 0.9, ease: "power2.in" }, at + 0.15)
                 .fromTo(one("data-bottle", i), { yPercent: -16, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.6, ease: "power2.out" }, at + 0.45);
             }
             tl.fromTo(one("data-words", i), { opacity: 0, y: motion ? 40 : 0 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, at + 0.6)

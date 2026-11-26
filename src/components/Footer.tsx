@@ -91,7 +91,7 @@ function Signup() {
               aria-invalid={state === "error"}
               aria-describedby={state === "error" ? "signup-error" : undefined}
               placeholder="you@example.com"
-              className="h-12 min-w-0 flex-1 bg-transparent font-mono text-[0.95rem] outline-none placeholder:text-ink/30"
+              className="h-12 min-w-0 flex-1 bg-transparent font-mono text-base outline-none placeholder:text-ink/30"
             />
             <button
               type="submit"
@@ -176,7 +176,7 @@ export default function Footer() {
                   <a
                     href={l.href}
                     {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                    className="relative inline-flex min-h-9 items-center text-[0.92rem] text-paper/75 transition-colors hover:text-paper after:absolute after:bottom-1 after:left-0 after:h-px after:w-full after:origin-right after:scale-x-0 after:bg-ember after:transition-transform after:duration-300 hover:after:origin-left hover:after:scale-x-100"
+                    className="relative inline-flex min-h-11 items-center text-[0.92rem] text-paper/75 transition-colors hover:text-paper after:absolute after:bottom-1 after:left-0 after:h-px after:w-full after:origin-right after:scale-x-0 after:bg-ember after:transition-transform after:duration-300 hover:after:origin-left hover:after:scale-x-100"
                   >
                     {l.label}
                     {l.external && <span className="ml-1.5 text-ember" aria-hidden="true">↗</span>}
@@ -192,7 +192,7 @@ export default function Footer() {
       <div className="mt-16 flex flex-col gap-2 px-5 font-mono text-[0.66rem] uppercase tracking-[0.24em] text-paper/40 sm:flex-row sm:justify-between md:px-10 lg:px-16">
         <span>
           A concept brand &amp; website by{" "}
-          <a href={site.portfolioUrl} target="_blank" rel="noopener noreferrer" className="text-paper/80 underline-offset-4 hover:text-ember hover:underline">
+          <a href={site.portfolioUrl} target="_blank" rel="noopener noreferrer" className="inline-block py-3 text-paper/80 underline-offset-4 hover:text-ember hover:underline">
             {site.designer}
           </a>
           {" "}· Not a real store

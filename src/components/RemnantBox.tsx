@@ -79,7 +79,7 @@ function MemoryCard({ value, onChange }: { value: string; onChange: (v: string) 
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder="The kitchen at my grandmother's house on a Sunday…"
-        className="mt-2 block w-full resize-none bg-transparent font-mono text-[0.95rem] leading-[2rem] text-ink outline-none placeholder:text-ink/35 [background-image:repeating-linear-gradient(transparent_0_calc(2rem-1px),rgba(11,9,7,0.18)_calc(2rem-1px)_2rem)] focus-visible:[background-image:repeating-linear-gradient(transparent_0_calc(2rem-1px),rgba(232,98,44,0.5)_calc(2rem-1px)_2rem)]"
+        className="mt-2 block w-full resize-none bg-transparent font-mono text-base leading-[2rem] text-ink outline-none placeholder:text-ink/35 [background-image:repeating-linear-gradient(transparent_0_calc(2rem-1px),rgba(11,9,7,0.18)_calc(2rem-1px)_2rem)] focus-visible:[background-image:repeating-linear-gradient(transparent_0_calc(2rem-1px),rgba(232,98,44,0.5)_calc(2rem-1px)_2rem)]"
       />
       <p className="mt-2 text-right font-mono text-[0.6rem] uppercase tracking-[0.2em] text-ink/45">
         {value.length}/{CARD_MAX} · Printed and tucked into your box

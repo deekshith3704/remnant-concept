@@ -83,7 +83,7 @@ function Field({
 }
 
 const inputCls =
-  "mt-2 block h-12 w-full border-b border-paper/25 bg-transparent font-mono text-[0.95rem] text-paper outline-none transition-colors placeholder:text-paper/25 focus:border-ember aria-[invalid=true]:border-ember-soft";
+  "mt-2 block h-12 w-full border-b border-paper/25 bg-transparent font-mono text-base text-paper outline-none transition-colors placeholder:text-paper/25 focus:border-ember aria-[invalid=true]:border-ember-soft";
 
 export default function Checkout() {
   const { items, count, subtotal } = useBag();
